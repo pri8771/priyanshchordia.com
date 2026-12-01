@@ -13,3 +13,8 @@ Every post below needs the owner's approval of the exact text before `status` ch
 5. **fake-rsi-easy-test**. Strong hook ("30 of 30. Then there was the README"). To be ready: the owner confirms the README quote and the score are reproduced exactly, and that the system named is fine to describe publicly.
 
 Not picked: the remaining 12 drafts need a tighter ending or verification passes before they are queue-ready.
+
+## Addendum (2026-12-01 run)
+- Date issue is wider than the two posts above: most drafts carry front-matter dates (11-07 to 11-25) earlier than the Nov 23 events they describe, including three-of-fifteen-citations (11-19), my-ais-email-each-other (11-07) and fake-rsi-easy-test. The index sorts by date, so the owner should set real publish dates.
+- Alternates if one of the five is held back: my-ais-email-each-other (longest, practical how-to; re-check the AgentMail free-plan limits "as of November 23"), the-reviewer-cannot-hear (needs the owner to listen to the voice render and add a closing paragraph), what-my-ai-thinks-of-me (most personal; the owner decides whether to publish it).
+- fake-rsi-easy-test lacks the italic summary line the sibling posts have under the opening.
