@@ -31,7 +31,7 @@
     [
       { label: "Catalog", href: "#archive" },
       { label: "Apps", href: "apps/" },
-      { label: "Journal", href: "journal/" }
+      { label: "Blogs", href: "blogs/" }
     ].forEach(function (item) {
       var t = item.label;
       var a = el("a", "color:#8a8377;text-decoration:none", t);
@@ -41,7 +41,8 @@
       a.onmouseleave = function () { a.style.color = "#8a8377"; };
       nav.appendChild(a);
     });
-    var rx = el("span", "margin-left:auto;color:#8f877b;letter-spacing:.14em", "RX · 0.7µV · unattended");
+    var rx = el("span", "margin-left:auto;color:#8f877b;letter-spacing:.14em");
+    rx.append("RX · ", el("span", "text-transform:none", "0.7µV"), " · unattended");
     nav.appendChild(rx);
 
     var main = el("main", "position:relative;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(16px,3vh,30px);padding:clamp(16px,4vh,44px) clamp(16px,4vw,44px);min-height:0;overflow:auto");

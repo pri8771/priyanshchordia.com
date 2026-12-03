@@ -154,7 +154,7 @@
     [
       { label: "Catalog", href: "#archive" },
       { label: "Apps", href: "apps/" },
-      { label: "Journal", href: "journal/" }
+      { label: "Blogs", href: "blogs/" }
     ].forEach(function (item) {
       var t = item.label;
       var a = el("a", "color:#8a8377;text-decoration:none", t);
@@ -164,7 +164,8 @@
       a.onmouseleave = function () { a.style.color = "#8a8377"; };
       nav.appendChild(a);
     });
-    var rx = el("span", "margin-left:auto;color:#8f877b;letter-spacing:.14em", "RX · 0.7µV · unattended");
+    var rx = el("span", "margin-left:auto;color:#8f877b;letter-spacing:.14em");
+    rx.append("RX · ", el("span", "text-transform:none", "0.7µV"), " · unattended");
     nav.appendChild(rx);
 
     var main = el("main", "position:relative;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:clamp(16px,3vh,30px);padding:clamp(16px,4vh,44px) clamp(16px,4vw,44px);min-height:0;overflow:auto");
@@ -571,7 +572,7 @@
     var nav = el("nav", "display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);padding:14px clamp(14px,3vw,30px) 12px;font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #12191f");
     var a1 = el("a", "color:#8fa094;text-decoration:none", "Catalog"); a1.href = "#";
     var a2 = el("a", "color:#8fa094;text-decoration:none", "Apps"); a2.href = "apps/";
-    var a3 = el("a", "color:#8fa094;text-decoration:none", "Journal"); a3.href = "journal/";
+    var a3 = el("a", "color:#8fa094;text-decoration:none", "Blogs"); a3.href = "blogs/";
     nav.append(a1, a2, a3, el("span", "margin-left:auto;color:#8d9a91;letter-spacing:.12em", "signal maze · " + targets.length + " targets"));
 
     var header = el("header", "display:flex;align-items:baseline;justify-content:center;padding:clamp(12px,2.4vh,22px) 16px clamp(8px,1.6vh,14px)");
@@ -1013,18 +1014,20 @@
     host.style.fontFamily = 'Georgia,"Palatino Linotype",Palatino,serif';
     host.style.gridTemplateRows = "auto auto 1fr auto";
 
-    var spot = el("div", "position:absolute;top:0;left:0;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,240,214,.085),rgba(255,240,214,.035) 34%,transparent 68%);will-change:transform");
-    spot.setAttribute("aria-hidden", "true");
+    var spotWrap = el("div", "position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1");
+    spotWrap.setAttribute("aria-hidden", "true");
+    var spot = el("div", "position:absolute;top:0;left:0;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;background:radial-gradient(circle,rgba(255,240,214,.085),rgba(255,240,214,.035) 34%,transparent 68%);will-change:transform");
+    spotWrap.appendChild(spot);
 
     var nav = el("nav", "position:relative;z-index:4;display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);padding:16px clamp(14px,3vw,38px);font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #17150f");
     var n1 = el("a", "color:#8a8377;text-decoration:none", "Catalog"); n1.href = "#";
     var n2 = el("a", "color:#8a8377;text-decoration:none", "Apps"); n2.href = "apps/";
-    var n3 = el("a", "color:#8a8377;text-decoration:none", "Journal"); n3.href = "journal/";
+    var n3 = el("a", "color:#8a8377;text-decoration:none", "Blogs"); n3.href = "blogs/";
     nav.append(n1, n2, n3, el("span", "margin-left:auto;color:#8f8a80;letter-spacing:.14em", products.length + " holdings · open by appointment"));
 
     var header = el("header", "position:relative;z-index:4;text-align:center;padding:clamp(20px,5vh,46px) 20px clamp(10px,2vh,20px)");
     header.append(
-      el("h1", "margin:0;font:400 clamp(30px,6.6vw,88px)/1 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:#f3ecdf", "Useful Signals"),
+      el("h1", "margin:0 auto;font:400 clamp(30px,6.6vw,88px)/1 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:#f3ecdf", "Useful Signals"),
       el("p", "margin:14px 0 0;font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:#8f8778", "Cabinet of strange objects · est. whenever")
     );
 
@@ -1087,7 +1090,7 @@
     var foot = el("footer", "position:relative;z-index:4;border-top:1px solid #17150f;padding:14px clamp(14px,3vw,38px);font:400 9px/1 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:#8f8a80;display:flex;gap:18px;flex-wrap:wrap");
     foot.append(el("span", null, "click an object"), el("span", null, "← → to browse"), el("span", "margin-left:auto", "priyanshchordia.com"));
 
-    host.append(spot, nav, header, main, foot);
+    host.append(spotWrap, nav, header, main, foot);
     select(0);
     n1.onclick = function (e) { e.preventDefault(); cards[sel].focus(); };
 
@@ -1116,13 +1119,13 @@
     // Each universe gets its own type, palette and layout — deliberately
     // sharing no design system with its neighbours.
     var UNIVERSES = [
-      { bg:"#f4f1ea", fg:"#141414", acc:"#c0392b", font:'Georgia,"Palatino Linotype",serif', align:"center", scale:1.0, caps:false },
-      { bg:"#04121a", fg:"#d7f5ff", acc:"#3fd0ff", font:'ui-monospace,Menlo,monospace', align:"left", scale:.82, caps:true },
-      { bg:"#fff8e6", fg:"#2b1d05", acc:"#a84d00", font:'Impact,"Arial Black",sans-serif', align:"left", scale:1.25, caps:true },
-      { bg:"#120018", fg:"#f6e6ff", acc:"#c06bff", font:'"Palatino Linotype",Palatino,serif', align:"center", scale:1.1, caps:false },
-      { bg:"#0d0d0d", fg:"#f2f2f2", acc:"#d8ff58", font:'system-ui,"Helvetica Neue",sans-serif', align:"left", scale:1.0, caps:false },
-      { bg:"#e8eef0", fg:"#0d2430", acc:"#046a6a", font:'"Courier New",Courier,monospace', align:"center", scale:.9, caps:true },
-      { bg:"#1b0a0a", fg:"#ffe9e0", acc:"#ff5a3c", font:'Impact,"Arial Black",sans-serif', align:"center", scale:1.3, caps:true }
+      { bg:"#f4f1ea", fg:"#141414", acc:"#c0392b", num:"#e56b5d", font:'Georgia,"Palatino Linotype",serif', align:"center", scale:1.0, caps:false },
+      { bg:"#04121a", fg:"#d7f5ff", acc:"#3fd0ff", num:"#3fd0ff", font:'ui-monospace,Menlo,monospace', align:"left", scale:.82, caps:true },
+      { bg:"#fff8e6", fg:"#2b1d05", acc:"#a84d00", num:"#e88c30", font:'Impact,"Arial Black",sans-serif', align:"left", scale:1.25, caps:true },
+      { bg:"#120018", fg:"#f6e6ff", acc:"#c06bff", num:"#c06bff", font:'"Palatino Linotype",Palatino,serif', align:"center", scale:1.1, caps:false },
+      { bg:"#0d0d0d", fg:"#f2f2f2", acc:"#d8ff58", num:"#d8ff58", font:'system-ui,"Helvetica Neue",sans-serif', align:"left", scale:1.0, caps:false },
+      { bg:"#e8eef0", fg:"#0d2430", acc:"#046a6a", num:"#2ec4b6", font:'"Courier New",Courier,monospace', align:"center", scale:.9, caps:true },
+      { bg:"#1b0a0a", fg:"#ffe9e0", acc:"#ff5a3c", num:"#ff7258", font:'Impact,"Arial Black",sans-serif', align:"center", scale:1.3, caps:true }
     ];
     function uni(i) { return UNIVERSES[i % UNIVERSES.length]; }
 
@@ -1141,7 +1144,7 @@
       var hub = el("div", "position:absolute;inset:0;background:#040404;color:#eceae6;font-family:system-ui,'Helvetica Neue',Arial,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:auto");
       var nav = el("nav", "display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);padding:16px clamp(14px,3vw,38px);font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #171717");
       var apps = el("a", "color:#8b8880;text-decoration:none", "Apps"); apps.href = "apps/";
-      var j = el("a", "color:#8b8880;text-decoration:none", "Journal"); j.href = "journal/";
+      var j = el("a", "color:#8b8880;text-decoration:none", "Blogs"); j.href = "blogs/";
       nav.append(apps, j, el("span", "margin-left:auto;color:#8f8c85;letter-spacing:.14em", "transit hub · " + products.length + " realities · all reachable"));
 
       var body = el("main", "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(22px,4vw,64px);align-content:center;padding:clamp(22px,5vh,60px) clamp(16px,4vw,44px)");
@@ -1160,7 +1163,7 @@
         var u = uni(i);
         var row = el("button", "display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:#0b0b0b;border:0;border-left:3px solid " + u.acc + ";color:#eceae6;font:inherit;text-align:left;cursor:pointer");
         row.append(
-          el("span", "font:400 10px/1 ui-monospace,monospace;color:" + u.acc, i < 9 ? String(i + 1) : "·"),
+          el("span", "font:400 10px/1 ui-monospace,monospace;color:" + (u.num || u.acc), i < 9 ? String(i + 1) : "·"),
           el("span", "font:600 15px/1.2 system-ui,sans-serif", pr.name),
           el("span", "font:400 9px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8f8c85", pr.lane)
         );

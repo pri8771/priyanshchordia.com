@@ -5,13 +5,13 @@
     // Each universe gets its own type, palette and layout — deliberately
     // sharing no design system with its neighbours.
     var UNIVERSES = [
-      { bg:"#f4f1ea", fg:"#141414", acc:"#c0392b", font:'Georgia,"Palatino Linotype",serif', align:"center", scale:1.0, caps:false },
-      { bg:"#04121a", fg:"#d7f5ff", acc:"#3fd0ff", font:'ui-monospace,Menlo,monospace', align:"left", scale:.82, caps:true },
-      { bg:"#fff8e6", fg:"#2b1d05", acc:"#a84d00", font:'Impact,"Arial Black",sans-serif', align:"left", scale:1.25, caps:true },
-      { bg:"#120018", fg:"#f6e6ff", acc:"#c06bff", font:'"Palatino Linotype",Palatino,serif', align:"center", scale:1.1, caps:false },
-      { bg:"#0d0d0d", fg:"#f2f2f2", acc:"#d8ff58", font:'system-ui,"Helvetica Neue",sans-serif', align:"left", scale:1.0, caps:false },
-      { bg:"#e8eef0", fg:"#0d2430", acc:"#046a6a", font:'"Courier New",Courier,monospace', align:"center", scale:.9, caps:true },
-      { bg:"#1b0a0a", fg:"#ffe9e0", acc:"#ff5a3c", font:'Impact,"Arial Black",sans-serif', align:"center", scale:1.3, caps:true }
+      { bg:"#f4f1ea", fg:"#141414", acc:"#c0392b", num:"#e56b5d", font:'Georgia,"Palatino Linotype",serif', align:"center", scale:1.0, caps:false },
+      { bg:"#04121a", fg:"#d7f5ff", acc:"#3fd0ff", num:"#3fd0ff", font:'ui-monospace,Menlo,monospace', align:"left", scale:.82, caps:true },
+      { bg:"#fff8e6", fg:"#2b1d05", acc:"#a84d00", num:"#e88c30", font:'Impact,"Arial Black",sans-serif', align:"left", scale:1.25, caps:true },
+      { bg:"#120018", fg:"#f6e6ff", acc:"#c06bff", num:"#c06bff", font:'"Palatino Linotype",Palatino,serif', align:"center", scale:1.1, caps:false },
+      { bg:"#0d0d0d", fg:"#f2f2f2", acc:"#d8ff58", num:"#d8ff58", font:'system-ui,"Helvetica Neue",sans-serif', align:"left", scale:1.0, caps:false },
+      { bg:"#e8eef0", fg:"#0d2430", acc:"#046a6a", num:"#2ec4b6", font:'"Courier New",Courier,monospace', align:"center", scale:.9, caps:true },
+      { bg:"#1b0a0a", fg:"#ffe9e0", acc:"#ff5a3c", num:"#ff7258", font:'Impact,"Arial Black",sans-serif', align:"center", scale:1.3, caps:true }
     ];
     function uni(i) { return UNIVERSES[i % UNIVERSES.length]; }
 
@@ -30,7 +30,7 @@
       var hub = el("div", "position:absolute;inset:0;background:#040404;color:#eceae6;font-family:system-ui,'Helvetica Neue',Arial,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:auto");
       var nav = el("nav", "display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);padding:16px clamp(14px,3vw,38px);font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #171717");
       var apps = el("a", "color:#8b8880;text-decoration:none", "Apps"); apps.href = "apps/";
-      var j = el("a", "color:#8b8880;text-decoration:none", "Journal"); j.href = "journal/";
+      var j = el("a", "color:#8b8880;text-decoration:none", "Blogs"); j.href = "blogs/";
       nav.append(apps, j, el("span", "margin-left:auto;color:#8f8c85;letter-spacing:.14em", "transit hub · " + products.length + " realities · all reachable"));
 
       var body = el("main", "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(22px,4vw,64px);align-content:center;padding:clamp(22px,5vh,60px) clamp(16px,4vw,44px)");
@@ -49,7 +49,7 @@
         var u = uni(i);
         var row = el("button", "display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:#0b0b0b;border:0;border-left:3px solid " + u.acc + ";color:#eceae6;font:inherit;text-align:left;cursor:pointer");
         row.append(
-          el("span", "font:400 10px/1 ui-monospace,monospace;color:" + u.acc, i < 9 ? String(i + 1) : "·"),
+          el("span", "font:400 10px/1 ui-monospace,monospace;color:" + (u.num || u.acc), i < 9 ? String(i + 1) : "·"),
           el("span", "font:600 15px/1.2 system-ui,sans-serif", pr.name),
           el("span", "font:400 9px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8f8c85", pr.lane)
         );

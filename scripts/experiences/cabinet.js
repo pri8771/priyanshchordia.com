@@ -9,18 +9,20 @@
     host.style.fontFamily = 'Georgia,"Palatino Linotype",Palatino,serif';
     host.style.gridTemplateRows = "auto auto 1fr auto";
 
-    var spot = el("div", "position:absolute;top:0;left:0;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,240,214,.085),rgba(255,240,214,.035) 34%,transparent 68%);will-change:transform");
-    spot.setAttribute("aria-hidden", "true");
+    var spotWrap = el("div", "position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1");
+    spotWrap.setAttribute("aria-hidden", "true");
+    var spot = el("div", "position:absolute;top:0;left:0;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;background:radial-gradient(circle,rgba(255,240,214,.085),rgba(255,240,214,.035) 34%,transparent 68%);will-change:transform");
+    spotWrap.appendChild(spot);
 
     var nav = el("nav", "position:relative;z-index:4;display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);padding:16px clamp(14px,3vw,38px);font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #17150f");
     var n1 = el("a", "color:#8a8377;text-decoration:none", "Catalog"); n1.href = "#";
     var n2 = el("a", "color:#8a8377;text-decoration:none", "Apps"); n2.href = "apps/";
-    var n3 = el("a", "color:#8a8377;text-decoration:none", "Journal"); n3.href = "journal/";
+    var n3 = el("a", "color:#8a8377;text-decoration:none", "Blogs"); n3.href = "blogs/";
     nav.append(n1, n2, n3, el("span", "margin-left:auto;color:#8f8a80;letter-spacing:.14em", products.length + " holdings · open by appointment"));
 
     var header = el("header", "position:relative;z-index:4;text-align:center;padding:clamp(20px,5vh,46px) 20px clamp(10px,2vh,20px)");
     header.append(
-      el("h1", "margin:0;font:400 clamp(30px,6.6vw,88px)/1 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:#f3ecdf", "Useful Signals"),
+      el("h1", "margin:0 auto;font:400 clamp(30px,6.6vw,88px)/1 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:#f3ecdf", "Useful Signals"),
       el("p", "margin:14px 0 0;font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:#8f8778", "Cabinet of strange objects · est. whenever")
     );
 
@@ -83,7 +85,7 @@
     var foot = el("footer", "position:relative;z-index:4;border-top:1px solid #17150f;padding:14px clamp(14px,3vw,38px);font:400 9px/1 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:#8f8a80;display:flex;gap:18px;flex-wrap:wrap");
     foot.append(el("span", null, "click an object"), el("span", null, "← → to browse"), el("span", "margin-left:auto", "priyanshchordia.com"));
 
-    host.append(spot, nav, header, main, foot);
+    host.append(spotWrap, nav, header, main, foot);
     select(0);
     n1.onclick = function (e) { e.preventDefault(); cards[sel].focus(); };
 

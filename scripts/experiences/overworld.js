@@ -121,7 +121,7 @@
     var nav = el("nav", "display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);padding:14px clamp(14px,3vw,30px) 12px;font:400 10.5px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #12191f");
     var a1 = el("a", "color:#8fa094;text-decoration:none", "Catalog"); a1.href = "#";
     var a2 = el("a", "color:#8fa094;text-decoration:none", "Apps"); a2.href = "apps/";
-    var a3 = el("a", "color:#8fa094;text-decoration:none", "Journal"); a3.href = "journal/";
+    var a3 = el("a", "color:#8fa094;text-decoration:none", "Blogs"); a3.href = "blogs/";
     nav.append(a1, a2, a3, el("span", "margin-left:auto;color:#8d9a91;letter-spacing:.12em", "signal maze · " + targets.length + " targets"));
 
     var header = el("header", "display:flex;align-items:baseline;justify-content:center;padding:clamp(12px,2.4vh,22px) 16px clamp(8px,1.6vh,14px)");
