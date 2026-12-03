@@ -273,7 +273,7 @@
       </section>
       <footer class="packet-footer">
         <p>This packet is a conservative category screen, not proof that a specific model fits. Exact toilet model numbers, product installation drawings, and return policies control the purchase decision.</p>
-        <p>Questions or corrections: bidetfit@unsubscriber.me</p>
+        <p>Questions or corrections: bidetfit@priyanshchordia.com</p>
       </footer>
     `;
   }
