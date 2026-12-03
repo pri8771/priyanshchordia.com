@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 I kept one lead per team and archived the extra profiles.
 
 That morning I was asking for bots in trios. Later that day I asked for fewer bots to keep track of. The extra profiles went into an archive, which kept the change reversible. Independent checkers went through the config files that day to see which arrangement I actually had.

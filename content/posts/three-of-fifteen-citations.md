@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *The checker also needed checking. Its mistake did not improve the result.*
 
 My research bots wrote two summaries for my company's public research library on November 23. Pricing psychology at 1:31 PM EST, then what drives ad click-through at 1:35 PM EST. Together they cited 15 DOIs, the identifiers attached to papers so you can find the research behind a claim.

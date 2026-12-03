@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *It read four years of my chats. I had a list of 352 other possibilities.*
 
 I had my AI assistants read four years of my own chats and commit history and write a profile of me. In its findings file, every finding comes with its evidence, a confidence level and a line that starts "Could be wrong if". The third revision landed on November 21.

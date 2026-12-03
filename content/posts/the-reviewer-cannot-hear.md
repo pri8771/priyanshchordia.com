@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *The file has passed the part of the review that does not involve ears.*
 
 My company's second AI-made video is a vertical ad for a can cooler. Seven text cards, a spoken line on each, about 23 seconds. The first render used the laptop's built-in voice. I have now replaced that voice with an open-source model, and nobody has listened to the result.
