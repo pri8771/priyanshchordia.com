@@ -19,15 +19,10 @@ GitHub Pages from `main`.
 - `scripts/themes/landing-system.css` and `scripts/waitlist.js` — the shared
   five-app landing system, screenshot slots, and waitlist fallback.
 - `scripts/generate_site.py` — static generator.
-- `docs/LANDING_PAGES_ICONS_AND_WAITLIST_PLAN.md` — canonical five-app landing
-  page, icon, asset, HubSpot waitlist, and publication task plan.
 
 Only projects intentionally selected for public release belong in the public
-registry. All other projects remain private and receive no generated page,
-directory entry, sitemap URL, or browser-side data. `mission-control/registry.json` is private operational truth. GitHub Pages never
-reads it, and it must not be copied into this repository. The sync script exports
-only public product identity, summary, lifecycle stage, portfolio lane, and tier;
-it omits paths, priorities, gate evidence, health signals, and internal notes.
+registry (`data/registry.public.json`). All other projects remain private and receive
+no generated page, directory entry, sitemap URL, or browser-side data.
 
 ## Validate and generate
 
@@ -40,19 +35,8 @@ node --check site/app-themes.js
 python3 -m http.server --directory site 8000
 ```
 
-To refresh the public product snapshot first:
-
-```sh
-python3 scripts/sync_registry.py ../mission-control/registry.json
-```
-
-The sync has an explicit five-product allowlist. Changing a private registry
-tier cannot accidentally publish another project; adding a sixth public app
-requires a reviewed code change to `scripts/sync_registry.py`.
-
-Hindsight now has a public private-beta landing page. Its App Store privacy/support routes remain withheld until the
-owner/legal and exact-Build-1 gates in
-`docs/LANDING_PAGES_ICONS_AND_WAITLIST_PLAN.md` are satisfied.
+Hindsight now has a public private-beta landing page while its App Store privacy/support
+routes remain withheld pending build and legal sign-off.
 
 The generated `site/` directory is an inspectable snapshot. Do not hand-edit
 it: source changes belong in data, content, themes, experiences, or the generator.
@@ -80,8 +64,6 @@ sitemap. Approval also requires a per-app `policy_effective_date` in ISO
 
 The public directory is
 [priyanshchordia.com/apps/](https://priyanshchordia.com/apps/).
-The per-app release gates and bundle-ID map are documented in
-`docs/app-store-release-checklist.md`.
 
 ## Deployment
 
