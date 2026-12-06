@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 A slow zoom, a robot voice and a written verdict before anyone posts it.
 
 My first AI-made video is about three bots who spent the last three rounds mostly saying goodbye. The video itself is 30 seconds. I put a disclosure on every frame, and the plan calls for a written quality verdict before anyone posts the result. My team wrote the verdict that day. The short version was watchable, not good.

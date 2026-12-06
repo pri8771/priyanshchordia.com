@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *My AI assistant set the number. I run the fleet it broke.*
 
 I build automation and AI agent systems, and my company runs on bots. The free ones run on a local model: fourteen bot profiles share one model server that has four slots, so large requests from several bots at once can make it refuse or overflow. To protect it, my AI assistant set a limit on how much text each local bot could hold at once: 40,000.

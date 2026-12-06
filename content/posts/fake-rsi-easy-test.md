@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 I asked for a self-improving system. Its own README says the test is too easy.
 
 I build automation and AI agent systems, and on Nov 21 I drew up a plan for one that could change how it works and then make a case for keeping the change. The case had to include a better score. I also wanted to be able to swap out the model doing the work without having to draw up another plan.

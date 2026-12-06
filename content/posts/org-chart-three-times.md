@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *Each one is on the record, with a way back.*
 
 I build automation and AI agent systems, and I run a company where AI bots do the work. One morning I asked my chief-of-staff bot, SuperBot, for a plan for the three bots. Then I changed what I wanted.

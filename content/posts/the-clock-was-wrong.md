@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *The events were in order. My records also said how far apart they were.*
 
 An independent checker compared my blog draft with the source, and the source had a correction note that applied to the times in the draft. This was my post about changing my AI org chart. The wrong times came from my own records.
