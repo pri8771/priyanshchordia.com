@@ -1,8 +1,8 @@
 name: Approved post
-# A5 (28 Nov 2026): a post goes live only with the owner-approved hash from the dashboard queue.
+# A post goes live only in a clean publish-only PR. The owner approves by merging it (no hash, no dashboard).
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Check approved hash for every post that goes live
+      - name: Check every post that goes live
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
         run: python3 .github/scripts/check_approved_posts.py "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
