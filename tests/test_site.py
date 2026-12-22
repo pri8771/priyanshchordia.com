@@ -17,6 +17,28 @@ SPEC.loader.exec_module(GEN)
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_orbit_is_home_only_and_preserves_the_public_catalogue(self) -> None:
+        products = GEN.load_products()
+        homepage = GEN.home(products, [], GEN.load_apps(products))
+        self.assertIn('data-theme="orbit"', homepage)
+        self.assertEqual(homepage.count('<option value="orbit" selected>'), 2)
+        for slug, _ in GEN.THEMES:
+            self.assertEqual(homepage.count(f'<option value="{slug}">'), 2)
+        self.assertEqual(homepage.count('<ellipse '), 7)
+        self.assertIn('1 human,<br> <em>7 bots.</em>', homepage)
+        links = re.findall(r'<a class="product" href="products/([^/]+)/">', homepage)
+        self.assertEqual(links, [p["slug"] for p in products])
+        self.assertIn('<span class="label">02 / Blogs</span>', homepage)
+        self.assertIn('On the App Store', homepage)
+        self.assertIn('Not out yet', homepage)
+        self.assertNotIn('private beta', homepage)
+        self.assertEqual(homepage.count('<a href="blogs/">Blogs</a>'), 1)
+        self.assertEqual(homepage.count('<section id="blogs">'), 1)
+        journal = GEN.journal_index([])
+        self.assertNotIn('value="orbit"', journal)
+        self.assertIn('data-theme="unknown-signal"', journal)
+
+
     def test_markdown_keeps_heading_and_following_paragraph_separate(self) -> None:
         rendered = GEN.markdown("## Collection\nNothing is collected.\n\n- Local data\n- No account")
         self.assertEqual(

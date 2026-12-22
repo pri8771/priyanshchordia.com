@@ -1,27 +1,96 @@
 <!doctype html>
-<html lang="en" data-theme="unknown-signal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="orbit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Six independent iOS apps: three on the App Store, three not out yet."><meta name="robots" content="index,follow">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0806">
 <link rel="canonical" href="https://priyanshchordia.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="priyanshchordia.com">
-<meta property="og:title" content="priyanshchordia.com — software catalogue"><meta property="og:description" content="Six independent iOS apps: three on the App Store, three not out yet.">
+<meta property="og:title" content="Priyansh Chordia — 1 human, 7 bots"><meta property="og:description" content="Six independent iOS apps: three on the App Store, three not out yet.">
 <meta property="og:url" content="https://priyanshchordia.com/"><meta property="og:image" content="https://priyanshchordia.com/og-five-apps.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Five apps, fifteen directions: abstract marks for Mala, Anjali, Svara, Roam, and Hindsight."><meta name="twitter:image" content="https://priyanshchordia.com/og-five-apps.png"><meta name="twitter:image:alt" content="Five apps, fifteen directions: abstract marks for Mala, Anjali, Svara, Roam, and Hindsight.">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="priyanshchordia.com — software catalogue">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Priyansh Chordia — 1 human, 7 bots">
 <meta name="twitter:description" content="Six independent iOS apps: three on the App Store, three not out yet.">
-<title>priyanshchordia.com — software catalogue</title><script>(function(){var a=["signal","editorial","instrument","gallery","monolith","overworld","unknown-signal","cabinet","parallel","workshop","department"];try{var t=localStorage.getItem('pc-theme');if(a.indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);else if(t)localStorage.removeItem('pc-theme')}catch(e){}})()</script><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23141414'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%23d7ff4a'/%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=e3e7a81408"></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<title>Priyansh Chordia — 1 human, 7 bots</title><script>(function(){var a=["orbit","signal","editorial","instrument","gallery","monolith","overworld","unknown-signal","cabinet","parallel","workshop","department"];try{var t=localStorage.getItem('pc-theme');if(a.indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);else if(t)localStorage.removeItem('pc-theme')}catch(e){}})()</script><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23141414'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%23d7ff4a'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=e3e7a81408"><style>/* Only the catalogue offers Orbit. Its artwork stays out of legacy themes. */
+.orbit-plate {display:none}
+[data-theme="orbit"] {
+  --paper:#10191a; --ink:#f4efe1; --sub:#b4c1bd; --rule:#405051; --flare:#ff9a72;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light) {
+  [data-theme="orbit"] {
+    --paper:#f5f2e9; --ink:#122326; --sub:#485b5b; --rule:#bac5bf; --flare:#ae3815;
+    color-scheme:light;
+  }
+}
+[data-theme="orbit"] body {background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+[data-theme="orbit"] .wrap {width:min(1160px,90%);margin:auto}
+[data-theme="orbit"] a {text-decoration:none}
+[data-theme="orbit"] :is(.top,.section-head,footer,nav) {display:flex;align-items:center;justify-content:space-between;gap:20px}
+[data-theme="orbit"] .top {padding:14px 0;border-bottom:1px solid var(--rule)}
+[data-theme="orbit"] .brand {order:-1;font:700 21px Georgia,serif;white-space:nowrap}
+[data-theme="orbit"] .status {font-size:12px;color:var(--flare)}
+[data-theme="orbit"] .themer {font:12px ui-monospace,monospace;text-transform:none;letter-spacing:0;border-color:var(--rule);min-height:44px;border-radius:5px}
+[data-theme="orbit"] nav a {display:flex;align-items:center;min-height:44px;font-size:14px}
+[data-theme="orbit"] nav a:is(:hover,:focus-visible,.active) {text-decoration:underline;text-decoration-color:var(--flare);text-underline-offset:6px}
+[data-theme="orbit"] .hero {position:relative;isolation:isolate;padding:clamp(42px,5vw,78px) 0}
+[data-theme="orbit"] :is(.kicker,.label,.num,.entry span,footer) {font:12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--sub)}
+[data-theme="orbit"] :is(.kicker,.label,.num) {color:var(--flare);text-transform:uppercase}
+[data-theme="orbit"] h1 {margin:18px 0 24px;font:400 clamp(68px,9.6vw,140px)/.88 Georgia,serif;letter-spacing:-.067em}
+[data-theme="orbit"] h1 em {font-weight:400;color:var(--flare)}
+[data-theme="orbit"] .lede {margin:0;color:var(--sub);max-width:42%;font-size:clamp(16px,1.4vw,20px)}
+[data-theme="orbit"] .orbit-plate {display:block;position:absolute;z-index:-1;top:0;right:0;width:51%;height:100%;color:var(--ink)}
+[data-theme="orbit"] .section-head {padding:20px 0;border-top:1px solid var(--rule)}
+[data-theme="orbit"] h2 {margin:0;font:400 clamp(22px,2.4vw,36px)/1.2 Georgia,serif;letter-spacing:-.03em}
+[data-theme="orbit"] .products {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3%}
+[data-theme="orbit"] .product {display:grid;grid-template-columns:auto 1fr auto;align-items:center;align-content:start;gap:10px 16px;padding:22px 4px 32px;border-top:1px solid var(--rule)}
+[data-theme="orbit"] .product::after {content:"↗";grid-area:1/3;color:var(--flare);font-size:22px}
+[data-theme="orbit"] h3 {font:400 30px/1.2 Georgia,serif;letter-spacing:-.03em;margin:0}
+[data-theme="orbit"] .product p {grid-column:1/-1;margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+[data-theme="orbit"] .meta {display:none}
+[data-theme="orbit"] :is(.product,.entry):is(:hover,:focus-visible) {border-color:var(--flare);color:var(--flare)}
+[data-theme="orbit"] .entry {display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--rule);padding:20px 4px}
+[data-theme="orbit"] .entry strong {font-weight:500}
+[data-theme="orbit"] footer {margin-top:44px;padding:28px 0;border-top:1px solid var(--rule);letter-spacing:0}
+@media(max-width:850px) {
+  [data-theme="orbit"] .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  [data-theme="orbit"] .top {flex-wrap:wrap;gap:4px;padding:10px 0 2px}
+  [data-theme="orbit"] .top :is(.left,nav) {width:100%;justify-content:space-between}
+  [data-theme="orbit"] .hero {padding:32px 0}
+  [data-theme="orbit"] h1 {font-size:clamp(50px,13.6vw,80px);margin:24px 0}
+  [data-theme="orbit"] .orbit-plate {width:45%;right:-3%;height:60%;top:14%}
+  [data-theme="orbit"] .lede {max-width:none;font-size:15px}
+  [data-theme="orbit"] .products {grid-template-columns:1fr}
+  [data-theme="orbit"] .product {padding:18px 0 22px;gap:6px 12px}
+  [data-theme="orbit"] .section-head {gap:8px}
+  [data-theme="orbit"] .label {font-size:10px;letter-spacing:.025em}
+  [data-theme="orbit"] footer {align-items:start;gap:6px}
+}
+[data-theme="orbit"] #commercelint-live .products {grid-template-columns:1fr}
+[data-theme="orbit"] #commercelint-live .section-head {flex-wrap:wrap}
+@media(max-width:700px) {
+  [data-theme="orbit"] .top {flex-wrap:wrap;gap:4px}
+  [data-theme="orbit"] .top :is(.left,nav) {width:100%;justify-content:space-between}
+  [data-theme="orbit"] .top nav {gap:0 10px;flex-wrap:wrap}
+  [data-theme="orbit"] nav a {font-size:13px}
+}
+[data-theme="orbit"] .app-status {border-color:var(--rule);margin:0 0 8px}
+[data-theme="orbit"] .app-status .label {color:var(--flare)}
+[data-theme="orbit"] .app-status a {text-decoration:underline;text-decoration-color:var(--flare);text-underline-offset:4px}
+</style></head>
+<body class="catalogue"><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="top"><div class="left">
-<select id="themer" class="themer" aria-label="Site design"><option value="signal">Signal Catalog</option><option value="editorial">Editorial Ledger</option><option value="instrument">Instrument Panel</option><option value="gallery">Living Gallery</option><option value="monolith">Monolith</option><option value="overworld">Overworld</option><option value="unknown-signal" selected>Unknown Signal</option><option value="cabinet">Cabinet</option><option value="parallel">Parallel Universes</option><option value="workshop">Hidden Workshop</option><option value="department">Department</option></select>
+<select id="themer" class="themer" aria-label="Site design"><option value="orbit" selected>Orbit</option><option value="signal">Signal Catalog</option><option value="editorial">Editorial Ledger</option><option value="instrument">Instrument Panel</option><option value="gallery">Living Gallery</option><option value="monolith">Monolith</option><option value="overworld">Overworld</option><option value="unknown-signal">Unknown Signal</option><option value="cabinet">Cabinet</option><option value="parallel">Parallel Universes</option><option value="workshop">Hidden Workshop</option><option value="department">Department</option></select>
 <a class="brand" href="index.html">P/C <span class="status" aria-hidden="true">&#9679;</span></a></div>
 <nav aria-label="Primary"><a class="active" aria-current="page" href="index.html#work">Work</a><a href="apps/">App URLs</a><a href="blogs/">Blogs</a></nav></header>
-<main id="main"><section class="hero"><div><div class="kicker">Independent software / live index</div>
-<h1>Useful<br>signals.</h1></div>
+<main id="main"><section class="hero"><div><div class="kicker">Priyansh Chordia / Studio</div>
+<h1>1 human,<br> <em>7 bots.</em></h1></div>
+<svg class="orbit-plate" aria-hidden="true" focusable="false" viewBox="-220 -220 440 440"><circle r="202" fill="none" stroke="currentColor" stroke-dasharray="1 5" opacity=".6"/><g transform="rotate(0.000)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="181" r="3" fill="currentColor"/></g><g transform="rotate(25.714)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="-181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="-181" r="3" fill="currentColor"/></g><g transform="rotate(51.429)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="181" r="3" fill="currentColor"/></g><g transform="rotate(77.143)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="-181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="-181" r="3" fill="currentColor"/></g><g transform="rotate(102.857)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="181" r="3" fill="currentColor"/></g><g transform="rotate(128.571)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="-181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="-181" r="3" fill="currentColor"/></g><g transform="rotate(154.286)"><ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/><circle cx="181" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="181" r="3" fill="currentColor"/></g><circle r="40" fill="none" stroke="var(--flare)" stroke-dasharray="1 3"/><circle r="30" fill="var(--flare)"/></svg>
 <p class="lede">6 independent iOS apps, built one at a time. Three are on the App Store; three are not out yet.</p></section>
 <section class="app-status" aria-label="App availability"><div><span class="label">On the App Store</span><ul><li><a href="https://apps.apple.com/app/id6797309179" rel="external">Anjali</a></li><li><a href="https://apps.apple.com/app/id6796503849" rel="external">Mala</a></li><li><a href="https://apps.apple.com/app/id6785557134" rel="external">Svara</a></li></ul></div><div><span class="label">Not out yet</span><ul><li>AuraFit</li><li>Hindsight</li><li>Roam</li></ul></div></section>
-<section id="work"><div class="section-head"><span class="label">01 / Catalog</span><h2>Everything transmitting.</h2></div>
+<section id="work"><div class="section-head"><span class="label">01 / Software</span><h2>iOS apps</h2></div>
 <div class="products"><a class="product" href="products/anjali/"><span class="num">01</span><h3>Anjali</h3><p>An offline Hindu micro-prayer companion centered on one short sacred pause.</p><span class="meta">consumer spiritual / featured</span></a><a class="product" href="products/aurafit/"><span class="num">02</span><h3>AuraFit</h3><p>An on-device outfit and camera coach that scores your fit photo privately on your iPhone.</p><span class="meta">consumer lifestyle / featured</span></a><a class="product" href="products/hindsight/"><span class="num">03</span><h3>Hindsight</h3><p>A private, on-device decision journal for comparing what you expected with what happened.</p><span class="meta">consumer reflection / featured</span></a><a class="product" href="products/mala/"><span class="num">04</span><h3>Mala</h3><p>A quiet, local-first digital mala for steady repetition practice.</p><span class="meta">consumer spiritual / featured</span></a><a class="product" href="products/roam/"><span class="num">05</span><h3>Roam</h3><p>A private, local-first travel map that colors in the places you have explored.</p><span class="meta">consumer location / featured</span></a><a class="product" href="products/svara/"><span class="num">06</span><h3>Svara</h3><p>A local-first daily spiritual companion rooted in Hindu culture.</p><span class="meta">consumer spiritual / featured</span></a></div></section>
-<section id="blogs"><div class="section-head"><span class="label">02 / Blogs</span><h2>Notes from the workbench.</h2></div>
+<section id="blogs"><div class="section-head"><span class="label">02 / Blogs</span><h2>Studio notes</h2></div>
 <div class="journal-index"><a class="entry" href="blogs/repo-is-the-agent/"><span>001</span><strong>The Repo Is the Agent: Why I Stopped Letting One LLM Own My Project</strong><span>6 min</span></a><a class="entry" href="blogs/ai-remote-workers/"><span>002</span><strong>I Turned ChatGPT, Claude, Cursor and My Computers Into Remote Workers</strong><span>6 min</span></a><a class="entry" href="blogs/artifact-first-development/"><span>003</span><strong>Artifact-First Development: What If Software Could Be Built Like Lego?</strong><span>7 min</span></a></div></section></main>
 <footer><span>priyanshchordia.com</span><span>Independent software, built with privacy in mind.</span></footer>
-</div><select id="themer2" class="themer xp-switch" aria-label="Design"><option value="signal">Signal Catalog</option><option value="editorial">Editorial Ledger</option><option value="instrument">Instrument Panel</option><option value="gallery">Living Gallery</option><option value="monolith">Monolith</option><option value="overworld">Overworld</option><option value="unknown-signal" selected>Unknown Signal</option><option value="cabinet">Cabinet</option><option value="parallel">Parallel Universes</option><option value="workshop">Hidden Workshop</option><option value="department">Department</option></select><div id="xp" class="xp"></div><script>window.__PRODUCTS=[{"name":"Anjali","summary":"An offline Hindu micro-prayer companion centered on one short sacred pause.","href":"products/anjali/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6797309179"},{"name":"AuraFit","summary":"An on-device outfit and camera coach that scores your fit photo privately on your iPhone.","href":"products/aurafit/","lane":"consumer lifestyle","store":""},{"name":"Hindsight","summary":"A private, on-device decision journal for comparing what you expected with what happened.","href":"products/hindsight/","lane":"consumer reflection","store":""},{"name":"Mala","summary":"A quiet, local-first digital mala for steady repetition practice.","href":"products/mala/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6796503849"},{"name":"Roam","summary":"A private, local-first travel map that colors in the places you have explored.","href":"products/roam/","lane":"consumer location","store":""},{"name":"Svara","summary":"A local-first daily spiritual companion rooted in Hindu culture.","href":"products/svara/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6785557134"}]</script><script src="experiences.js?v=0cede5f0d6" defer></script><script>(function(){var a=["signal","editorial","instrument","gallery","monolith","overworld","unknown-signal","cabinet","parallel","workshop","department"],ss=[].slice.call(document.querySelectorAll('.themer'));if(!ss.length)return;try{var t=localStorage.getItem('pc-theme');if(a.indexOf(t)>=0)ss.forEach(function(s){s.value=t})}catch(e){}ss.forEach(function(s){s.addEventListener('change',function(){var v=s.value;if(a.indexOf(v)<0)return;document.documentElement.setAttribute('data-theme',v);ss.forEach(function(o){o.value=v});try{localStorage.setItem('pc-theme',v)}catch(e){}requestAnimationFrame(function(){var xp=document.documentElement.classList.contains('has-xp');var target=document.querySelector(xp?'#themer2':'#themer');if(target&&target!==document.activeElement)target.focus()})})})})()</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"priyanshchordia.com","url":"https://priyanshchordia.com/","description":"Six independent iOS apps: three on the App Store, three not out yet."}</script></body></html>
+</div><select id="themer2" class="themer xp-switch" aria-label="Design"><option value="orbit" selected>Orbit</option><option value="signal">Signal Catalog</option><option value="editorial">Editorial Ledger</option><option value="instrument">Instrument Panel</option><option value="gallery">Living Gallery</option><option value="monolith">Monolith</option><option value="overworld">Overworld</option><option value="unknown-signal">Unknown Signal</option><option value="cabinet">Cabinet</option><option value="parallel">Parallel Universes</option><option value="workshop">Hidden Workshop</option><option value="department">Department</option></select><div id="xp" class="xp"></div><script>window.__PRODUCTS=[{"name":"Anjali","summary":"An offline Hindu micro-prayer companion centered on one short sacred pause.","href":"products/anjali/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6797309179"},{"name":"AuraFit","summary":"An on-device outfit and camera coach that scores your fit photo privately on your iPhone.","href":"products/aurafit/","lane":"consumer lifestyle","store":""},{"name":"Hindsight","summary":"A private, on-device decision journal for comparing what you expected with what happened.","href":"products/hindsight/","lane":"consumer reflection","store":""},{"name":"Mala","summary":"A quiet, local-first digital mala for steady repetition practice.","href":"products/mala/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6796503849"},{"name":"Roam","summary":"A private, local-first travel map that colors in the places you have explored.","href":"products/roam/","lane":"consumer location","store":""},{"name":"Svara","summary":"A local-first daily spiritual companion rooted in Hindu culture.","href":"products/svara/","lane":"consumer spiritual","store":"https://apps.apple.com/app/id6785557134"}]</script><script src="experiences.js?v=0cede5f0d6" defer></script><script>(function(){var a=["orbit","signal","editorial","instrument","gallery","monolith","overworld","unknown-signal","cabinet","parallel","workshop","department"],ss=[].slice.call(document.querySelectorAll('.themer'));if(!ss.length)return;try{var t=localStorage.getItem('pc-theme');if(a.indexOf(t)>=0)ss.forEach(function(s){s.value=t})}catch(e){}ss.forEach(function(s){s.addEventListener('change',function(){var v=s.value;if(a.indexOf(v)<0)return;document.documentElement.setAttribute('data-theme',v);ss.forEach(function(o){o.value=v});try{localStorage.setItem('pc-theme',v)}catch(e){}requestAnimationFrame(function(){var xp=document.documentElement.classList.contains('has-xp');var target=document.querySelector(xp?'#themer2':'#themer');if(target&&target!==document.activeElement)target.focus()})})})})()</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"priyanshchordia.com","url":"https://priyanshchordia.com/","description":"Six independent iOS apps: three on the App Store, three not out yet."}</script></body></html>

@@ -1,0 +1,68 @@
+/* Only the catalogue offers Orbit. Its artwork stays out of legacy themes. */
+.orbit-plate {display:none}
+[data-theme="orbit"] {
+  --paper:#10191a; --ink:#f4efe1; --sub:#b4c1bd; --rule:#405051; --flare:#ff9a72;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light) {
+  [data-theme="orbit"] {
+    --paper:#f5f2e9; --ink:#122326; --sub:#485b5b; --rule:#bac5bf; --flare:#ae3815;
+    color-scheme:light;
+  }
+}
+[data-theme="orbit"] body {background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+[data-theme="orbit"] .wrap {width:min(1160px,90%);margin:auto}
+[data-theme="orbit"] a {text-decoration:none}
+[data-theme="orbit"] :is(.top,.section-head,footer,nav) {display:flex;align-items:center;justify-content:space-between;gap:20px}
+[data-theme="orbit"] .top {padding:14px 0;border-bottom:1px solid var(--rule)}
+[data-theme="orbit"] .brand {order:-1;font:700 21px Georgia,serif;white-space:nowrap}
+[data-theme="orbit"] .status {font-size:12px;color:var(--flare)}
+[data-theme="orbit"] .themer {font:12px ui-monospace,monospace;text-transform:none;letter-spacing:0;border-color:var(--rule);min-height:44px;border-radius:5px}
+[data-theme="orbit"] nav a {display:flex;align-items:center;min-height:44px;font-size:14px}
+[data-theme="orbit"] nav a:is(:hover,:focus-visible,.active) {text-decoration:underline;text-decoration-color:var(--flare);text-underline-offset:6px}
+[data-theme="orbit"] .hero {position:relative;isolation:isolate;padding:clamp(42px,5vw,78px) 0}
+[data-theme="orbit"] :is(.kicker,.label,.num,.entry span,footer) {font:12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--sub)}
+[data-theme="orbit"] :is(.kicker,.label,.num) {color:var(--flare);text-transform:uppercase}
+[data-theme="orbit"] h1 {margin:18px 0 24px;font:400 clamp(68px,9.6vw,140px)/.88 Georgia,serif;letter-spacing:-.067em}
+[data-theme="orbit"] h1 em {font-weight:400;color:var(--flare)}
+[data-theme="orbit"] .lede {margin:0;color:var(--sub);max-width:42%;font-size:clamp(16px,1.4vw,20px)}
+[data-theme="orbit"] .orbit-plate {display:block;position:absolute;z-index:-1;top:0;right:0;width:51%;height:100%;color:var(--ink)}
+[data-theme="orbit"] .section-head {padding:20px 0;border-top:1px solid var(--rule)}
+[data-theme="orbit"] h2 {margin:0;font:400 clamp(22px,2.4vw,36px)/1.2 Georgia,serif;letter-spacing:-.03em}
+[data-theme="orbit"] .products {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3%}
+[data-theme="orbit"] .product {display:grid;grid-template-columns:auto 1fr auto;align-items:center;align-content:start;gap:10px 16px;padding:22px 4px 32px;border-top:1px solid var(--rule)}
+[data-theme="orbit"] .product::after {content:"↗";grid-area:1/3;color:var(--flare);font-size:22px}
+[data-theme="orbit"] h3 {font:400 30px/1.2 Georgia,serif;letter-spacing:-.03em;margin:0}
+[data-theme="orbit"] .product p {grid-column:1/-1;margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+[data-theme="orbit"] .meta {display:none}
+[data-theme="orbit"] :is(.product,.entry):is(:hover,:focus-visible) {border-color:var(--flare);color:var(--flare)}
+[data-theme="orbit"] .entry {display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--rule);padding:20px 4px}
+[data-theme="orbit"] .entry strong {font-weight:500}
+[data-theme="orbit"] footer {margin-top:44px;padding:28px 0;border-top:1px solid var(--rule);letter-spacing:0}
+@media(max-width:850px) {
+  [data-theme="orbit"] .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  [data-theme="orbit"] .top {flex-wrap:wrap;gap:4px;padding:10px 0 2px}
+  [data-theme="orbit"] .top :is(.left,nav) {width:100%;justify-content:space-between}
+  [data-theme="orbit"] .hero {padding:32px 0}
+  [data-theme="orbit"] h1 {font-size:clamp(50px,13.6vw,80px);margin:24px 0}
+  [data-theme="orbit"] .orbit-plate {width:45%;right:-3%;height:60%;top:14%}
+  [data-theme="orbit"] .lede {max-width:none;font-size:15px}
+  [data-theme="orbit"] .products {grid-template-columns:1fr}
+  [data-theme="orbit"] .product {padding:18px 0 22px;gap:6px 12px}
+  [data-theme="orbit"] .section-head {gap:8px}
+  [data-theme="orbit"] .label {font-size:10px;letter-spacing:.025em}
+  [data-theme="orbit"] footer {align-items:start;gap:6px}
+}
+[data-theme="orbit"] #commercelint-live .products {grid-template-columns:1fr}
+[data-theme="orbit"] #commercelint-live .section-head {flex-wrap:wrap}
+@media(max-width:700px) {
+  [data-theme="orbit"] .top {flex-wrap:wrap;gap:4px}
+  [data-theme="orbit"] .top :is(.left,nav) {width:100%;justify-content:space-between}
+  [data-theme="orbit"] .top nav {gap:0 10px;flex-wrap:wrap}
+  [data-theme="orbit"] nav a {font-size:13px}
+}
+[data-theme="orbit"] .app-status {border-color:var(--rule);margin:0 0 8px}
+[data-theme="orbit"] .app-status .label {color:var(--flare)}
+[data-theme="orbit"] .app-status a {text-decoration:underline;text-decoration-color:var(--flare);text-underline-offset:4px}

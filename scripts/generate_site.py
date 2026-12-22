@@ -479,10 +479,14 @@ APP_THEME_V = ""
 DEFAULT_THEME = "unknown-signal"
 
 
-def options_html() -> str:
+HOME_THEMES = [("orbit", "Orbit"), *THEMES]
+
+
+def options_html(homepage: bool = False) -> str:
+    default = "orbit" if homepage else DEFAULT_THEME
     return "".join(
-        f'<option value="{k}"{" selected" if k == DEFAULT_THEME else ""}>{v}</option>'
-        for k, v in THEMES
+        f'<option value="{k}"{" selected" if k == default else ""}>{v}</option>'
+        for k, v in (HOME_THEMES if homepage else THEMES)
     )
 
 
@@ -500,9 +504,14 @@ def chrome(title: str, body: str, prefix: str = "", active: str = "",
     def nav_attrs(name: str) -> str:
         return ' class="active" aria-current="page"' if active == name else ""
 
-    options = options_html()
-    theme = fixed_theme or DEFAULT_THEME
-    allowed = safe_script_json([slug for slug, _name in THEMES])
+    homepage = body_class == "catalogue"
+    options = options_html(homepage)
+    theme = fixed_theme or ("orbit" if homepage else DEFAULT_THEME)
+    designs = HOME_THEMES if homepage else THEMES
+    allowed = safe_script_json([slug for slug, _name in designs])
+    home_style = ""
+    if homepage:
+        home_style = "<style>" + (THEMES_DIR / "orbit.css").read_text(encoding="utf-8") + "</style>"
     if fixed_theme:
         preload = ""
         switcher = ""
@@ -555,7 +564,7 @@ def chrome(title: str, body: str, prefix: str = "", active: str = "",
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <title>{esc(title)}</title>{preload}<link rel="icon" href="{FAVICON}" type="image/svg+xml">
-<link rel="stylesheet" href="{prefix}styles.css?v={CSS_V}"></head>
+<link rel="stylesheet" href="{prefix}styles.css?v={CSS_V}">{home_style}</head>
 <body{body_attr}><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="top"><div class="left">
 {theme_control}
@@ -584,6 +593,27 @@ def entry_row(post: dict[str, object], index: int, prefix: str = "") -> str:
         f'<span>{index:03d}</span><strong>{esc(post["title"])}</strong>'
         f'<span>{esc(post["minutes"])} min{status}</span></a>'
     )
+
+def orbit_plate() -> str:
+    """Seven inclined paths and their satellites around a single sun."""
+    paths = []
+    for index in range(7):
+        angle = index * 180 / 7
+        x = 181 if index % 2 == 0 else -181
+        paths.append(
+            f'<g transform="rotate({angle:.3f})">'
+            '<ellipse rx="181" ry="74" fill="none" stroke="currentColor" stroke-opacity=".56"/>'
+            f'<circle cx="{x}" r="7" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>'
+            f'<circle cx="{x}" r="3" fill="currentColor"/></g>'
+        )
+    return (
+        '<svg class="orbit-plate" aria-hidden="true" focusable="false" viewBox="-220 -220 440 440">'
+        '<circle r="202" fill="none" stroke="currentColor" stroke-dasharray="1 5" opacity=".6"/>'
+        + "".join(paths)
+        + '<circle r="40" fill="none" stroke="var(--flare)" stroke-dasharray="1 3"/>'
+        '<circle r="30" fill="var(--flare)"/></svg>'
+    )
+
 
 def home_status(products: list[dict[str, object]], apps: list[dict[str, object]]) -> tuple[str, str]:
     ids = {str(a.get("registry_slug") or a.get("slug")): a.get("app_store_id") for a in apps}
@@ -621,13 +651,14 @@ def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps
         journal = f'<div class="journal-index">{rows}</div>'
     else:
         journal = '<p class="empty">Writing will appear here as it is published.</p>'
-    body = f"""<section class="hero"><div><div class="kicker">Independent software / live index</div>
-<h1>Useful<br>signals.</h1></div>
+    body = f"""<section class="hero"><div><div class="kicker">Priyansh Chordia / Studio</div>
+<h1>1 human,<br> <em>7 bots.</em></h1></div>
+{orbit_plate()}
 <p class="lede">{esc(lede)}</p></section>
 {status_block}
-<section id="work"><div class="section-head"><span class="label">01 / Catalog</span><h2>Everything transmitting.</h2></div>
+<section id="work"><div class="section-head"><span class="label">01 / Software</span><h2>iOS apps</h2></div>
 <div class="products">{tiles}</div></section>
-<section id="blogs"><div class="section-head"><span class="label">02 / Blogs</span><h2>Notes from the workbench.</h2></div>
+<section id="blogs"><div class="section-head"><span class="label">02 / Blogs</span><h2>Studio notes</h2></div>
 {journal}</section>"""
     payload = safe_script_json([
         {"name": p["name"], "summary": p["summary"], "href": f"products/{p['slug']}/",
@@ -637,7 +668,7 @@ def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps
         for p in products
     ])
     extra = (
-        '<select id="themer2" class="themer xp-switch" aria-label="Design">' + options_html() + "</select>"
+        '<select id="themer2" class="themer xp-switch" aria-label="Design">' + options_html(True) + "</select>"
         '<div id="xp" class="xp"></div>'
         f'<script>window.__PRODUCTS={payload}</script>'
         f'<script src="experiences.js?v={XP_V}" defer></script>'
@@ -650,7 +681,8 @@ def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps
         "description": DESCRIPTION,
     }
     return chrome(
-        f"{SITE_NAME} — software catalogue", body, active="work", extra=extra,
+        "Priyansh Chordia — 1 human, 7 bots", body, active="work", extra=extra,
+        body_class="catalogue",
         path="/", structured_data=structured_data,
     )
 
