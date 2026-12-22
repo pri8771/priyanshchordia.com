@@ -1,7 +1,8 @@
 # priyanshchordia.com
 
-A dependency-free, generated portfolio for six private-beta iOS apps: Mala,
-Anjali, Svara, Roam, Hindsight, and AuraFit. The public site is live at
+A dependency-free, generated portfolio for six independent iOS apps. Mala,
+Anjali, and Svara are on the App Store; Roam, Hindsight, and AuraFit are not out
+yet. The public site is live at
 [priyanshchordia.com](https://priyanshchordia.com) and deploys free through
 GitHub Pages from `main`.
 

@@ -41,7 +41,7 @@ EXPERIENCES_DIR = ROOT / "scripts" / "experiences"
 CUSTOM_DOMAIN: str | None = "priyanshchordia.com"
 
 SITE_NAME = "priyanshchordia.com"
-DESCRIPTION = "Six private, focused iOS apps in beta."
+DESCRIPTION = "Six independent iOS apps: three on the App Store, three not out yet."
 BASE_URL = f"https://{CUSTOM_DOMAIN or 'pri8771.github.io/priyanshchordia.com'}"
 CANDIDATE_POLICY_DATE_ISO = "2026-07-29"
 CANDIDATE_POLICY_DATE_LABEL = "July 29, 2026"
@@ -585,7 +585,35 @@ def entry_row(post: dict[str, object], index: int, prefix: str = "") -> str:
         f'<span>{esc(post["minutes"])} min{status}</span></a>'
     )
 
-def home(products: list[dict[str, object]], posts: list[dict[str, object]]) -> str:
+def home_status(products: list[dict[str, object]], apps: list[dict[str, object]]) -> tuple[str, str]:
+    ids = {str(a.get("registry_slug") or a.get("slug")): a.get("app_store_id") for a in apps}
+    live, soon = [], []
+    for p in products:
+        sid = ids.get(str(p["slug"]))
+        if sid:
+            live.append(
+                f'<li><a href="https://apps.apple.com/app/id{esc(sid)}" rel="external">'
+                f'{esc(p["name"])}</a></li>'
+            )
+        else:
+            soon.append(f'<li>{esc(p["name"])}</li>')
+    words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+    n = lambda k: words.get(k, str(k))
+    lede = (
+        f"{len(products)} independent iOS apps, built one at a time. "
+        f"{n(len(live))} {'is' if len(live) == 1 else 'are'} on the App Store; "
+        f"{n(len(soon)).lower()} {'is' if len(soon) == 1 else 'are'} not out yet."
+    )
+    block = (
+        '<section class="app-status" aria-label="App availability">'
+        f'<div><span class="label">On the App Store</span><ul>{"".join(live)}</ul></div>'
+        f'<div><span class="label">Not out yet</span><ul>{"".join(soon)}</ul></div></section>'
+    )
+    return lede, block
+
+
+def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps: list[dict[str, object]]) -> str:
+    lede, status_block = home_status(products, apps)
     tiles = "".join(product_tile(p, i + 1) for i, p in enumerate(products))
     if posts:
         rows = "".join(entry_row(p, i + 1) for i, p in enumerate(posts[:5]))
@@ -594,7 +622,8 @@ def home(products: list[dict[str, object]], posts: list[dict[str, object]]) -> s
         journal = '<p class="empty">Writing will appear here as it is published.</p>'
     body = f"""<section class="hero"><div><div class="kicker">Independent software / live index</div>
 <h1>Useful<br>signals.</h1></div>
-<p class="lede">{len(products)} independent iOS apps in private beta &mdash; private, focused, and built for everyday use.</p></section>
+<p class="lede">{esc(lede)}</p></section>
+{status_block}
 <section id="work"><div class="section-head"><span class="label">01 / Catalog</span><h2>Everything transmitting.</h2></div>
 <div class="products">{tiles}</div></section>
 <section id="blogs"><div class="section-head"><span class="label">02 / Blogs</span><h2>Notes from the workbench.</h2></div>
@@ -1219,7 +1248,7 @@ def main() -> int:
     # Drafts are listed on /blogs/ under a Drafts heading (noindex, kept off
     # the home page and the sitemap).
     listed_posts = [post for post in posts if post.get("status") != "draft"]
-    write(OUT / "index.html", home(products, listed_posts))
+    write(OUT / "index.html", home(products, listed_posts, apps))
     write(OUT / "blogs" / "index.html", journal_index(posts))
     write(OUT / "blogs" / "private" / "index.html", private_blogs_page())
     for source in sorted(PRIVATE_BLOGS.iterdir()):
