@@ -614,6 +614,7 @@ def home_status(products: list[dict[str, object]], apps: list[dict[str, object]]
 
 def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps: list[dict[str, object]]) -> str:
     lede, status_block = home_status(products, apps)
+    store_ids = {str(a.get("registry_slug") or a.get("slug")): a.get("app_store_id") for a in apps}
     tiles = "".join(product_tile(p, i + 1) for i, p in enumerate(products))
     if posts:
         rows = "".join(entry_row(p, i + 1) for i, p in enumerate(posts[:5]))
@@ -630,7 +631,9 @@ def home(products: list[dict[str, object]], posts: list[dict[str, object]], apps
 {journal}</section>"""
     payload = safe_script_json([
         {"name": p["name"], "summary": p["summary"], "href": f"products/{p['slug']}/",
-         "lane": str(p.get("portfolio_lane", "")).replace("-", " ")}
+         "lane": str(p.get("portfolio_lane", "")).replace("-", " "),
+         "store": (f"https://apps.apple.com/app/id{store_ids[str(p['slug'])]}"
+                   if store_ids.get(str(p["slug"])) else "")}
         for p in products
     ])
     extra = (

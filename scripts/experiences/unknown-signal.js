@@ -11,6 +11,7 @@
         domain: p.lane,
         body: p.summary,
         href: p.href,
+        store: p.store || "",
         f: 4 + (i * 92) / Math.max(1, products.length - 1),
         band: (14.4 + i * 0.062).toFixed(3) + " MHz"
       };
@@ -53,6 +54,26 @@
     h1.setAttribute("aria-label", "Useful signals");
     h1.appendChild(nameSpan);
     main.appendChild(h1);
+
+    var avail = el("div", "width:min(760px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;font:400 10.5px/1.6 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a09889");
+    avail.setAttribute("aria-label", "App availability");
+    [["On the App Store", true], ["Not out yet", false]].forEach(function (g) {
+      var box = el("div"), names = el("div", "margin-top:4px;color:#cfc7b8");
+      box.appendChild(el("div", "color:#ffb347", g[0]));
+      carriers.filter(function (c) { return !!c.store === g[1]; }).forEach(function (c, i) {
+        if (i) names.appendChild(document.createTextNode(" · "));
+        if (g[1]) {
+          var a = el("a", "color:#cfc7b8;text-decoration:underline;text-underline-offset:3px", c.name);
+          a.href = c.store; a.rel = "external";
+          names.appendChild(a);
+        } else {
+          names.appendChild(el("span", null, c.name));
+        }
+      });
+      box.appendChild(names);
+      avail.appendChild(box);
+    });
+    main.appendChild(avail);
 
     var panel = el("div", "width:min(760px,100%);border:1px solid #201a15;background:linear-gradient(#08070600,#0b0907)");
     var head = el("div", "display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #201a15;font:400 10px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#a09889;flex-wrap:wrap");
@@ -176,7 +197,7 @@
         shownCode = n.c.code;
         cCode.textContent = n.c.code;
         cName.textContent = n.c.name;
-        cDom.textContent = n.c.domain;
+        cDom.textContent = n.c.domain + " · " + (n.c.store ? "on the App Store" : "not out yet");
         openRec.href = n.c.href;
         openRec.hidden = false;
         typeOut(n.c.body);
