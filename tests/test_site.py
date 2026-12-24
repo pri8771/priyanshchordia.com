@@ -133,6 +133,38 @@ class GeneratorTests(unittest.TestCase):
             self.assertIn("Screenshot pending", rendered)
             self.assertIn("I can unsubscribe at any time.", rendered)
 
+    def test_released_apps_do_not_carry_beta_only_claims(self) -> None:
+        products = GEN.load_products()
+        landings = GEN.load_landing_pages(products)
+        apps = {app["registry_slug"]: app for app in GEN.load_apps(products)}
+        released = [p for p in products if apps[p["slug"]].get("app_store_id")]
+        self.assertTrue(released)
+        for product in released:
+            with self.subTest(product=product["slug"]):
+                rendered = GEN.product_page(product, landings[product["slug"]], apps[product["slug"]])
+                for claim in ("TestFlight builds expire", "while testing", "No recorded audio"):
+                    self.assertNotIn(claim, rendered)
+
+    def test_post_pictures_reserve_their_space(self) -> None:
+        picture = next((GEN.ASSETS / "blog-media").rglob("*.gif"))
+        width, height = GEN.image_size(picture)
+        path = "/" + picture.relative_to(GEN.ASSETS).as_posix()
+        self.assertIn(f'width="{width}" height="{height}" loading="lazy"', GEN.markdown(f"![Alt]({path})"))
+        self.assertEqual(GEN.image_size(GEN.ASSETS / "og-five-apps.png"), (1200, 630))
+        self.assertIsNone(GEN.image_size(GEN.ASSETS / "missing.gif"))
+        self.assertNotIn("width=", GEN.markdown("![Alt](/missing.gif)"))
+
+    def test_published_posts_have_article_metadata(self) -> None:
+        post = {"slug": "example", "title": "Example", "date": "2026-09-20", "series": "",
+                "status": "published", "summary": "A summary.", "body": "x", "minutes": 1}
+        rendered = GEN.post_page(post)
+        self.assertIn('property="og:type" content="article"', rendered)
+        payload = re.search(r'<script type="application/ld\+json">(.*?)</script>', rendered).group(1)
+        data = json.loads(payload)
+        self.assertEqual(data["@type"], "BlogPosting")
+        self.assertEqual(data["datePublished"], "2026-09-20")
+        self.assertNotIn("application/ld+json", GEN.post_page(dict(post, status="draft")))
+
     def test_unapproved_legal_copy_is_dated_as_draft_and_noindex(self) -> None:
         apps = GEN.load_apps(GEN.load_products())
         app = next(app for app in apps if app.get("route_enabled") is True)
