@@ -1,0 +1,76 @@
+/* ================= PHONE LAYER =================
+ * Loaded last. On phones and other touch screens every control is at least
+ * 44px tall and wide, and labels are never smaller than 12px. Desktop layouts
+ * are untouched.
+ */
+@media (max-width:700px),(pointer:coarse){
+  [data-theme] .top nav a,
+  [data-theme] .brand,
+  [data-theme] .back,
+  [data-theme] .app-card h2 a{
+    display:inline-flex;
+    align-items:center;
+    min-width:44px;
+    min-height:44px
+  }
+  [data-theme] .brand{gap:.5em;justify-content:flex-end}
+  [data-theme] .themer{min-height:44px}
+  #private-blog-form :is(input,button){min-height:44px;font-size:16px}
+
+  [data-theme] :is(.brand,.status,.top nav a,.kicker,.label,.num,.meta,.entry span,.back,.resource-link,.themer,.fact dt,.fact small,footer,footer span){font-size:12px}
+  [data-theme] :is(.top nav,footer){letter-spacing:.12em}
+
+  /* Interactive homepage designs set their type sizes inline. */
+  html.has-xp .xp-switch{min-height:44px;font-size:12px}
+  html.has-xp .xp :is(nav a,button,footer a),
+  html.has-xp .xp-us main a,
+  html.has-xp .xp-cab-detail a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:44px;
+    min-height:44px;
+    font-size:12px!important
+  }
+  html.has-xp .xp>nav,
+  html.has-xp .xp-par nav{letter-spacing:.12em!important}
+  /* Both spellings: browsers rewrite the attribute once a script edits it. */
+  html.has-xp .xp :is(
+    [style*=" 9px/1"],[style*=" 9px / 1"],
+    [style*=" 9.5px/1"],[style*=" 9.5px / 1"],
+    [style*=" 10px/1"],[style*=" 10px / 1"],
+    [style*=" 10.5px/1"],[style*=" 10.5px / 1"]
+  ){
+    font-size:12px!important;
+    line-height:1.35!important
+  }
+
+  .product-nav nav a,
+  .product-wordmark,
+  .product-actions a:not(.product-button),
+  .product-legal-links a,
+  .product-footer>div a{
+    display:inline-flex;
+    align-items:center;
+    min-width:44px;
+    min-height:44px
+  }
+  .product-wordmark,.product-actions a{gap:.35em}
+  .product-legal-links,.product-footer>div{row-gap:4px}
+  .product-system .product-button{min-height:44px;font-size:12px}
+  .product-system :is(.product-kicker,.product-section-heading>p,.product-shot,.product-triad span,.product-features dd,.product-fit h3),
+  .product-trust>div>p:first-child,
+  .product-trust aside>p,
+  .product-waitlist>div>p:first-child,
+  .product-faq .product-limits>p,
+  .product-footer>p{font-size:12px}
+  /* 16px also stops iOS zooming the page when a field takes focus. */
+  .product-waitlist input:not([type=checkbox]),
+  .product-waitlist textarea{min-height:44px;font-size:16px}
+  .product-consent{min-height:44px;align-items:center!important}
+}
+
+@media (max-width:560px){
+  html.has-xp .xp>nav,
+  html.has-xp .xp-par nav{padding-top:60px!important;padding-bottom:4px!important}
+}
