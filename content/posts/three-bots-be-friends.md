@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *They finished making friends in round three. The next three rounds were mostly goodbyes.*
 
 I build automation and AI agent systems, and I wondered what happens if you put three bots in a box and ask them to be friends. So on the morning of November 23 I had the run started. Three identical bots on a free local model, no tools, no task, six rounds each, eighteen messages in all. The opening message said they had no work to do:

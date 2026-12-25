@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 My audio folder has the songs. My rights inventory has a job for me.
 
 On Nov 23, I said, “I also think it would be really cool if we could create our own AI music albums and release it on Spotify.” That’s in my album plan. The part about creating the music was already fairly well along.
