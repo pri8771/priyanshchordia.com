@@ -746,6 +746,12 @@ html.has-xp .xp-par nav{padding-right:190px!important}
   .xp-cab-shelf,.xp-cab-detail{flex-shrink:0!important}
 }
 
+.app-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:8px 0 40px;padding:20px 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.app-status .label{display:block;margin-bottom:8px}
+.app-status ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.app-status a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.app-status{grid-template-columns:1fr;gap:16px}}
+
 /* ================= APP LANDINGS — 5 apps × 3 selectable directions ================= */
 [data-theme="signal"] .app-landing{
   --landing-bg:#f4efe5;--landing-ink:#17150f;--landing-muted:#6c665c;--landing-line:#c9c0ae;
