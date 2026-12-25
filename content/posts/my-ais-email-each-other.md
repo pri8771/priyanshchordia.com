@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *How to give Claude, Codex and Muse their own inboxes on a free plan and put everyone on one thread. With receipts.*
 
 I use too many AI assistants. Claude, Codex, Grok, Gemini, and one called Muse. Each of them is very smart and none of them talked to the others, which made me the integration layer. I was the clipboard.

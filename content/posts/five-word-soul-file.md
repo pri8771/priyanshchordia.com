@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *Five words, 28 bytes. Everything I add costs tokens every conversation.*
 
 I build automation and AI agent systems. The first bot I built for my company is a chief of staff, called SuperBot. Every bot has a soul file: a short text it reads at the start of every conversation that says who it is and what to care about. After its first identity file was emptied, SuperBot's held a single line, exactly as I asked:

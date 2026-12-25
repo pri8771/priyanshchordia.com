@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *392 audio files, four facts to find, and my AI assistant found the fourth.*
 
 I have 392 AI-made audio files in an app I built, and I need four things before I can work out which ones I can release commercially: when each was made, when it was downloaded, whose words it uses, and which plan it was made under.

@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *Four checker bots and a lead bot went through the note's claims; the table has a verdict beside each one.*
 
 I build automation and AI agent systems, and I run a small company where AI bots do the work. When I handed the company to a new AI assistant, the hand-off note said: "nothing is live for customers."

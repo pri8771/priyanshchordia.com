@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *I moved the conversation. The work was in the files.*
 
 I have an AI session that coordinates my other AI sessions and bots. I call it the quarterback. It runs with a five-hour usage limit, so the quarterback also needs a substitute.

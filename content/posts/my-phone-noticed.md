@@ -7,8 +7,6 @@ series: "Running a company on AI agents"
 status: "draft"
 ---
 
-> **DRAFT.** Not yet published. This page is a working copy for review and is not indexed by search engines.
-
 *Three tries, zero messages delivered, and a security check I did not write.*
 
 At about 2:26 PM EST on November 23, I asked for a new blank bot running on a local model. His name is Mr. Luthor. I chat with my bots through a phone app, which connects to a server address saved in it. This one was supposed to be a new bot I could message.
