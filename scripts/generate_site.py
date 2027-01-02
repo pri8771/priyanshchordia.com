@@ -84,6 +84,7 @@ def _load_css() -> str:
     parts.append((THEMES_DIR / "finishing.css").read_text(encoding="utf-8"))
     parts.append((THEMES_DIR / "app-landings.css").read_text(encoding="utf-8"))
     parts.append((THEMES_DIR / "landing-system.css").read_text(encoding="utf-8"))
+    parts.append((THEMES_DIR / "mobile.css").read_text(encoding="utf-8"))
     return "\n".join(parts)
 
 CSS = _load_css()
@@ -298,6 +299,19 @@ def inline(text: str) -> str:
     return out
 
 
+def image_size(path: Path) -> tuple[int, int] | None:
+    """Pixel size of a GIF or PNG, read from its header; None if unknown."""
+    if not path.is_file():
+        return None
+    with path.open("rb") as handle:
+        head = handle.read(24)
+    if head[:6] in (b"GIF87a", b"GIF89a") and len(head) >= 10:
+        return int.from_bytes(head[6:8], "little"), int.from_bytes(head[8:10], "little")
+    if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) == 24:
+        return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    return None
+
+
 def markdown(body: str) -> str:
     """Render the deliberately small Markdown subset used by public copy.
 
@@ -400,9 +414,13 @@ def markdown(body: str) -> str:
             numbered.append(line[numbered_item.end():])
         elif picture and not picture.group(2).startswith("//"):
             flush_blocks()
+            # Reserve the space before the picture loads so the text does not jump.
+            size = image_size(ASSETS / picture.group(2).lstrip("/"))
+            size_attrs = f'width="{size[0]}" height="{size[1]}" ' if size else ""
             blocks.append(
                 '<figure style="margin:28px 0">'
                 f'<img src="{esc(picture.group(2))}" alt="{esc(picture.group(1))}" '
+                f'{size_attrs}loading="lazy" '
                 'style="display:block;max-width:100%;height:auto"></figure>'
             )
         elif re.fullmatch(r"!\[[^\]]*\]\(.*\)", line):
@@ -496,7 +514,8 @@ def canonical_url(path: str) -> str:
 def chrome(title: str, body: str, prefix: str = "", active: str = "",
            description: str = DESCRIPTION, extra: str = "", path: str = "/",
            fixed_theme: str | None = None, robots: str = "index,follow",
-           structured_data: object | None = None, body_class: str = "") -> str:
+           structured_data: object | None = None, body_class: str = "",
+           og_type: str = "website") -> str:
     def nav_attrs(name: str) -> str:
         return ' class="active" aria-current="page"' if active == name else ""
 
@@ -549,7 +568,7 @@ def chrome(title: str, body: str, prefix: str = "", active: str = "",
 <meta name="description" content="{esc(description)}"><meta name="robots" content="{esc(robots)}">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0806">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:type" content="{esc(og_type)}"><meta property="og:site_name" content="{esc(SITE_NAME)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">{social_image}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
@@ -655,7 +674,7 @@ def product_page(product: dict[str, object], landing: dict[str, object],
             "trust": "There is no server to send anything to.",
             "fit": "Useful to a few people. Not to everyone.",
             "faq": "What Mala does, and what it will not do.",
-            "features": ["Choose a round size", "Name it, or don't", "Tap to advance", "Finish without looking", "No account or cloud backend", "TestFlight builds expire"],
+            "features": ["Choose a round size", "Name it, or don't", "Tap to advance", "Finish without looking", "No account or cloud backend"],
         },
         "anjali": {
             "positioning": "A sacred pause, not a session.",
@@ -666,7 +685,7 @@ def product_page(product: dict[str, object], landing: dict[str, object],
             "trust": "A prayer is not an event to be logged.",
             "fit": "A small app for a small moment.",
             "faq": "Asked, and answered honestly.",
-            "features": ["Short on purpose", "Read it three ways", "Browse by moment", "Chant or silent", "Offline and accountless", "No recorded audio"],
+            "features": ["Short on purpose", "Read it three ways", "Browse by moment", "Chant or silent", "Offline and accountless"],
         },
         "svara": {
             "positioning": "Practice. Learn. Return.",
@@ -677,7 +696,7 @@ def product_page(product: dict[str, object], landing: dict[str, object],
             "trust": "Local-first, and made by one person.",
             "fit": "Especially useful if you are finding your way back.",
             "faq": "What Svara claims, and what it does not.",
-            "features": ["Start with today", "Follow Aaroh at your pace", "Read the why", "Return when ready", "No social feed", "Everything free while testing"],
+            "features": ["Start with today", "Follow Aaroh at your pace", "Read the why", "Return when ready", "No social feed"],
         },
         "roam": {
             "positioning": "Your travels, coloured in.",
@@ -862,11 +881,24 @@ def post_page(post: dict[str, object]) -> str:
     body = f"""<section><article class="post">{banner}<span class="label">{esc(meta)}</span>
 <h1>{esc(post["title"])}</h1>{markdown(str(post["body"]))}</article>
 <a class="back" href="../">&larr; All posts</a></section>"""
+    description = str(post.get("summary") or post["title"])
+    structured_data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": str(post["title"]),
+        "description": description,
+        "url": canonical_url(f"/blogs/{post['slug']}/"),
+        "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/"},
+    }
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(post.get("date", ""))):
+        structured_data["datePublished"] = str(post["date"])
     return chrome(
         f"{post['title']} — {SITE_NAME}", body, prefix="../../", active="blogs",
-        description=str(post.get("summary") or post["title"]),
+        description=description,
         path=f"/blogs/{post['slug']}/",
         robots="noindex,follow" if status == "draft" else "index,follow",
+        og_type="article",
+        structured_data=structured_data if status != "draft" else None,
     )
 
 def apps_index(apps: list[dict[str, object]]) -> str:
